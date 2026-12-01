@@ -1,0 +1,2 @@
+sudo docker run --name text-to-sign -v /home/mechcam/:/home/mechcam/:rw -it --ipc=host --runtime=nvidia ultralytics/ultralytics:latest-jetson-jetpack6
+#pip install transformers datasets sentencepiece evaluate sacrebleu

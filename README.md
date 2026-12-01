@@ -1,7 +1,18 @@
 # text-to-sign
 building a language translator from english (text) to ASL avatar (video). All served in AWS
 
-If you have 1–2 weeks before your interview, build this exact loop:Input Text $\rightarrow$ Fine-tuned T5 (English to Gloss) $\rightarrow$ Transformer / Lookup + Interpolation (Gloss to 3D Keypoints) $\rightarrow$ FastAPI on AWS ECS $\rightarrow$ Returns JSON keypoints + S3 link to rendered video.
+## Architecture
+
+
+## Work To Do
+
+1. fine tune a T5 model to map sequence (english text) to sequence (ASL gloss)
+2. Run a pose estimator (MediaPipe) over every clip in WLASL / MS-ASL to create a mapping between gloss -> 2D keypoints
+3. save the list of keypoints for each gloss as a single file. 
+4. on inference, convert english to gloss, for each word in gloss, lookup the corresponding pose video, add frames between videos with interpolation so the stick figure's motions are smooth. Add the gloss word to the video.
+5. setup the algorithm with FastAPI on AWS ECS
+6. Returns JSON keypoints + S3 link to rendered video in public bucket
+
 
 ## Sign-Speak Research
 
