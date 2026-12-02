@@ -1,0 +1,11 @@
+# Copy only what the API needs into the build context.
+*
+!requirements-api.txt
+!app.py
+!text_to_video.py
+!pose_prep/catalog.py
+!t5/models/t5-aslg/**
+!data/poses/catalog.json
+!data/poses/wlasl/**
+t5/models/t5-aslg/training_args.bin
+**/__pycache__

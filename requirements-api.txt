@@ -1,0 +1,9 @@
+# Runtime deps for the API container (app.py + text_to_video.py).
+# torch is installed separately in the Dockerfile (CPU wheel).
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+boto3>=1.35
+transformers>=4.44,<5
+sentencepiece>=0.2
+numpy>=1.26,<3
+opencv-python-headless>=4.8
