@@ -9,8 +9,11 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY requirements-api.txt .
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir -r requirements-api.txt
+# torch alone from the CPU-only index (its deps aren't all hosted there), then
+# torch's deps + everything else from PyPI; the installed torch already satisfies "torch"
+RUN pip install --no-cache-dir --no-deps torch --index-url https://download.pytorch.org/whl/cpu \
+ && pip install --no-cache-dir torch -r requirements-api.txt \
+ && python -c "import torch; assert not torch.cuda.is_available(); print('torch', torch.__version__)"
 
 # model + pose catalog (see .dockerignore for what gets copied)
 COPY t5/models/t5-aslg t5/models/t5-aslg

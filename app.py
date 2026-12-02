@@ -11,7 +11,7 @@ Configuration (environment variables)
     S3_BUCKET       bucket to upload to                 (default sage-text-to-asl)
     S3_PREFIX       key prefix                          (default videos)
     AWS_REGION      bucket region                       (default us-west-2)
-    URL_MODE        "presigned" or "public"             (default presigned)
+    URL_MODE        "presigned" or "public"             (default public)
                     public returns a plain https URL; the bucket must allow public reads
     URL_EXPIRES     presigned URL lifetime in seconds   (default 86400)
     MODEL_DIR       T5 model folder                     (default t5/models/t5-aslg)

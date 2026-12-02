@@ -23,7 +23,7 @@ INSTANCE_TYPE="${INSTANCE_TYPE:-t4g.medium}"
 VOLUME_GB="${VOLUME_GB:-30}"
 HTTP_PORT="${HTTP_PORT:-80}"            # public port; the container listens on 8000
 ALLOWED_CIDR="${ALLOWED_CIDR:-0.0.0.0/0}"
-URL_MODE="${URL_MODE:-presigned}"
+URL_MODE="${URL_MODE:-public}"          # "public" needs a bucket policy allowing public reads
 KEY_NAME="${KEY_NAME:-}"                # optional EC2 key pair for SSH; SSM works without it
 TAG="${TAG:-latest}"
 
